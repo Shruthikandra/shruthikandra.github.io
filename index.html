@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shruthi Kandra — Data Analyst</title>
+<style>
+  :root{
+    --bg:#fbfbfa; --surface:#ffffff; --ink:#1a1d24; --muted:#5b6472;
+    --line:#e7e9ee; --accent:#0f766e; --accent-soft:#e6f3f1; --accent-ink:#0b5c55;
+    --radius:14px; --maxw:960px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101317; --surface:#171b21; --ink:#eef1f5; --muted:#9aa4b2;
+           --line:#262c35; --accent:#2dd4bf; --accent-soft:#132d2a; --accent-ink:#5eead4; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-ink);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+  nav .brand{font-weight:700;letter-spacing:-.01em}
+  nav .links{display:flex;gap:20px;font-size:.92rem}
+  nav .links a{color:var(--muted)}
+  nav .links a:hover{color:var(--ink);text-decoration:none}
+  @media(max-width:620px){nav .links{display:none}}
+  /* hero */
+  header.hero{padding:72px 0 48px}
+  .eyebrow{display:inline-block;background:var(--accent-soft);color:var(--accent-ink);
+    font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.025em}
+  .lede{font-size:1.14rem;color:var(--muted);max-width:620px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:10px;
+    font-weight:600;font-size:.94rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  .btn:hover{text-decoration:none;border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.primary:hover{background:var(--accent-ink)}
+  /* sections */
+  section{padding:46px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 6px}
+  .section-sub{color:var(--muted);margin:0 0 26px;font-size:.98rem}
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .skillcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .skillcard h3{margin:0 0 10px;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-size:.85rem;background:var(--accent-soft);color:var(--accent-ink);padding:4px 10px;border-radius:7px}
+  /* projects */
+  .projects{display:grid;gap:18px}
+  .project{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .project .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .project h3{margin:0;font-size:1.16rem;letter-spacing:-.01em}
+  .project .year{color:var(--muted);font-size:.86rem;white-space:nowrap}
+  .project p{margin:12px 0 14px;color:var(--ink)}
+  .metrics{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .metric{text-align:center;background:var(--accent-soft);border-radius:10px;padding:10px 16px;min-width:92px}
+  .metric b{display:block;font-size:1.25rem;color:var(--accent-ink);letter-spacing:-.02em}
+  .metric span{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .stack{font-size:.84rem;color:var(--muted)}
+  .stack b{color:var(--ink);font-weight:600}
+  /* lists */
+  .pub,.edu,.exp{display:grid;gap:14px}
+  .row{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+  .row h3{margin:0 0 3px;font-size:1.02rem}
+  .row .meta{color:var(--muted);font-size:.88rem;margin:0 0 6px}
+  .row p{margin:0;color:var(--ink);font-size:.95rem}
+  .badge{display:inline-block;font-size:.74rem;font-weight:600;color:var(--accent-ink);
+    background:var(--accent-soft);padding:2px 9px;border-radius:999px;margin-left:6px}
+  /* contact */
+  .contact-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;text-align:center}
+  .contact-box .cta{justify-content:center;margin-top:18px}
+  footer{padding:30px 0 50px;text-align:center;color:var(--muted);font-size:.85rem}
+  .note{font-size:.8rem;color:var(--muted);background:var(--accent-soft);border-radius:8px;
+    padding:8px 12px;margin-top:14px;display:inline-block}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <span class="brand">Shruthi Kandra</span>
+  <div class="links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#publications">Research</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Graduate Data Analyst</span>
+  <h1>Turning data into clear, decision-ready insight.</h1>
+  <p class="lede">MSc Data Science &amp; Analytics (Commendation) from the University of Hertfordshire.
+    I work across the full analysis workflow — SQL, Python, Power BI and Excel — from messy data to
+    statistical evaluation and clear reporting.</p>
+  <div class="cta">
+    <a class="btn primary" href="#contact">Get in touch</a>
+    <a class="btn" href="https://www.linkedin.com/in/shruthi-kandra" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/Shruthikandra" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="mailto:shruthikandra123@gmail.com">Email</a>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <h2>About</h2>
+  <p class="section-sub">A little about me and how I work.</p>
+  <p>I'm a Data Science &amp; Analytics graduate based in Luton, UK, with a background in AI &amp; Machine
+    Learning. I enjoy the parts of analysis that actually change a decision — cleaning unreliable data,
+    finding the signal, and presenting it so non-technical stakeholders can act on it. My academic and
+    project work spans healthcare imaging, NLP and explainable machine learning, and I've co-authored
+    two peer-reviewed papers. I'm now looking for a graduate or junior Data Analyst role where I can keep
+    building that craft.</p>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="section-sub">The tools I reach for, grouped by what they do.</p>
+  <div class="skills">
+    <div class="skillcard"><h3>Querying &amp; Data</h3>
+      <div class="tags"><span class="tag">SQL</span><span class="tag">Excel</span>
+        <span class="tag">Data cleaning</span><span class="tag">Databases</span>
+        <span class="tag">Data modelling</span></div></div>
+    <div class="skillcard"><h3>Programming</h3>
+      <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span>
+        <span class="tag">NumPy</span><span class="tag">scikit-learn</span></div></div>
+    <div class="skillcard"><h3>Visualisation &amp; BI</h3>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">Matplotlib</span>
+        <span class="tag">Seaborn</span><span class="tag">Data storytelling</span></div></div>
+    <div class="skillcard"><h3>Analysis &amp; Statistics</h3>
+      <div class="tags"><span class="tag">Statistical analysis</span><span class="tag">Hypothesis testing</span>
+        <span class="tag">Predictive modelling</span><span class="tag">SHAP / LIME</span></div></div>
+    <div class="skillcard"><h3>Machine Learning</h3>
+      <div class="tags"><span class="tag">Machine learning</span><span class="tag">Deep learning</span>
+        <span class="tag">TensorFlow / Keras</span><span class="tag">NLP</span></div></div>
+    <div class="skillcard"><h3>Workflow</h3>
+      <div class="tags"><span class="tag">Git / GitHub</span><span class="tag">Google Colab</span>
+        <span class="tag">Model evaluation</span></div></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="section-sub">Selected work — from healthcare imaging to explainable ML.</p>
+  <div class="projects">
+
+    <div class="project">
+      <div class="top"><h3>Breast Cancer Histopathology Classification</h3>
+        <span class="year">MSc Dissertation · 2026</span></div>
+      <p>Classified 7,900+ tissue images (benign vs malignant) on the BreakHis dataset. Built the full
+        pipeline — validation, resizing, normalisation, augmentation and a stratified 70/15/15 split,
+        with balancing applied only to training data to avoid leakage. Compared a custom CNN against
+        DenseNet121 and MobileNetV2 under oversampling and undersampling.</p>
+      <div class="metrics">
+        <div class="metric"><b>90.9%</b><span>Accuracy</span></div>
+        <div class="metric"><b>95.5%</b><span>Precision</span></div>
+        <div class="metric"><b>93.2%</b><span>F1</span></div>
+        <div class="metric"><b>97.2%</b><span>ROC-AUC</span></div>
+      </div>
+      <p class="stack"><b>Tools:</b> Python, TensorFlow, Keras, scikit-learn, pandas, Matplotlib, Seaborn</p>
+      <p class="stack"><a href="https://github.com/Shruthikandra/breast-cancer-histopathology-classification" target="_blank" rel="noopener">View on GitHub →</a></p>
+    </div>
+
+    <div class="project">
+      <div class="top"><h3>Explainable Machine Learning with SHAP &amp; LIME</h3>
+        <span class="year">2026</span></div>
+      <p>Used SHAP and LIME to explain predictions from random-forest and decision-tree models on
+        red-wine quality and FIFA 2018 match data, surfacing exactly which features pushed each
+        prediction up or down — turning black-box models into something stakeholders can trust.</p>
+      <p class="stack"><b>Tools:</b> Python, scikit-learn, SHAP, LIME</p>
+    </div>
+
+    <div class="project">
+      <div class="top"><h3>Text Classification: TF-IDF vs Word Count</h3>
+        <span class="year">2026</span></div>
+      <p>Tested whether TF-IDF weighting beats raw word counts for classifying 710 business and
+        entertainment news articles. Compared J48 decision trees and SVMs with tuned hyperparameters;
+        the best SVM reached 97.9% accuracy, with extracted rules covering 75% of documents at 95.7%.</p>
+      <p class="stack"><b>Tools:</b> Weka, Python</p>
+    </div>
+
+    <div class="project">
+      <div class="top"><h3>Summer-Riser — Text Summarisation &amp; Q&amp;A Tool</h3>
+        <span class="year">2024</span></div>
+      <p>Final-year group project (team of 4): a Streamlit app that loads articles from URLs and answers
+        questions with cited sources. Split documents with LangChain, embedded them into a FAISS index
+        and used a retrieval-QA chain. Published in IARJSET, May 2024.</p>
+      <p class="stack"><b>Tools:</b> Python, LangChain, FAISS, Streamlit</p>
+    </div>
+
+  </div>
+</div></section>
+
+<section id="publications"><div class="wrap">
+  <h2>Research &amp; Publications</h2>
+  <p class="section-sub">Peer-reviewed work in the IARJSET journal.</p>
+  <div class="pub">
+    <div class="row">
+      <h3>Summer-Riser: A Novel Abstractive-Based Text Summarization Tool</h3>
+      <p class="meta">IARJSET · Vol. 11, Issue 5 · May 2024</p>
+      <p>An abstractive summarisation and question-answering tool that extracts and preprocesses text
+        from a URL and returns answers with cited sources.</p>
+    </div>
+    <div class="row">
+      <h3>A Comprehensive Literature Review on Automated Text Summarization and Evaluation Using NLP Approaches</h3>
+      <p class="meta">IARJSET · Vol. 11, Issue 4 · April 2024</p>
+      <p>A survey of NLP research (2013–2023) across text summarisation, sentiment analysis and
+        machine-learning evaluation methods.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="section-sub">Where I've applied these skills.</p>
+  <div class="exp">
+    <div class="row">
+      <h3>Machine Learning Intern — Varcons Technologies</h3>
+      <p class="meta">Bengaluru · 2023</p>
+      <p>Built and tested a model to predict chronic-disease risk from healthcare data; cleaned and
+        prepared the inputs and evaluated performance against the client brief.</p>
+    </div>
+    <div class="row">
+      <h3>Machine Learning Intern — Coincent.ai</h3>
+      <p class="meta">2023</p>
+      <p>Built an image-classification model, applying data preprocessing, training and evaluation in Python.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <div class="row">
+      <h3>MSc Data Science and Analytics <span class="badge">Commendation</span></h3>
+      <p class="meta">University of Hertfordshire, UK · 2025–2026</p>
+    </div>
+    <div class="row">
+      <h3>BE Artificial Intelligence and Machine Learning</h3>
+      <p class="meta">K.S. Institute of Technology (VTU), Bengaluru · 2020–2024 · CGPA 8.4/10</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="section-sub">Open to graduate and junior Data Analyst roles across the UK.</p>
+  <div class="contact-box">
+    <p>Let's talk about data, analysis, or a role on your team.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:shruthikandra123@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/shruthi-kandra" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Shruthikandra" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Shruthi Kandra · Luton, UK</div></footer>
+
+</body>
+</html>
